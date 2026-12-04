@@ -1,7 +1,6 @@
 class Kumi < Formula
   desc "Headless host and CLI to control computer AI coding agents from your phone"
   homepage "https://kumi.agency"
-  version "0.1.0"
   on_macos do
     on_arm do
       url "https://github.com/kumi-agency/homebrew-tap/releases/download/v0.1.0/kumi-0.1.0-macos-arm64.tar.gz"

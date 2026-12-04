@@ -7,6 +7,10 @@ cask "kumi-app" do
   desc "Desktop app with built-in host to control AI coding agents from your phone"
   homepage "https://kumi.agency/"
 
+  livecheck do
+    skip "Versions are pinned by this tap"
+  end
+
   depends_on arch: :arm64
   depends_on macos: :sequoia
 
