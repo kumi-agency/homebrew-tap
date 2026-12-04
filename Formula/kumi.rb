@@ -3,8 +3,8 @@ class Kumi < Formula
   homepage "https://kumi.agency"
   on_macos do
     on_arm do
-      url "https://github.com/kumi-agency/homebrew-tap/releases/download/v0.1.0/kumi-0.1.0-macos-arm64.tar.gz"
-      sha256 "b54bd3d55bb24bfba519dfde5722a3407a73b63b07a0e8bb0bb9005cf1e6713a"
+      url "https://github.com/kumi-agency/homebrew-tap/releases/download/v2026.12.0/kumi-2026.12.0-macos-arm64.tar.gz"
+      sha256 "c7653e4434825691de49f09b8a55239dd61893651f8ead8a2fdd6a4d6cd774f3"
     end
     on_intel do
       odie "Only Apple silicon Macs are supported"
@@ -13,12 +13,12 @@ class Kumi < Formula
 
   on_linux do
     on_intel do
-      url "https://github.com/kumi-agency/homebrew-tap/releases/download/v0.1.0/kumi-0.1.0-linux-x86_64.tar.gz"
-      sha256 "1cc70c0564a930d3f402656170dc1ca0af19e9e83a62826dac9ed56f8e832f17"
+      url "https://github.com/kumi-agency/homebrew-tap/releases/download/v2026.12.0/kumi-2026.12.0-linux-x86_64.tar.gz"
+      sha256 "3ec9e058d89084051eef3ba41c854bbf95557c8ed91858f57c5b82ad35d0945a"
     end
     on_arm do
-      url "https://github.com/kumi-agency/homebrew-tap/releases/download/v0.1.0/kumi-0.1.0-linux-aarch64.tar.gz"
-      sha256 "6c38eed330266926595a5a4771714310a9944698a9611ae0afef2b61309609bf"
+      url "https://github.com/kumi-agency/homebrew-tap/releases/download/v2026.12.0/kumi-2026.12.0-linux-aarch64.tar.gz"
+      sha256 "72effa20f40cd015774f03fbb59636219a62e18476f4127f35ee6341cd0d3e5a"
     end
   end
 
@@ -28,7 +28,7 @@ class Kumi < Formula
 
   def caveats
     <<~EOS
-      Run kumi service install, then kumi login, kumi agent set, and kumi pair.
+      Run kumi service install, then kumi agent set and kumi pair.
       Before uninstalling, run kumi service uninstall.
       On a headless Mac, the service requires a desktop login (automatic login is supported).
     EOS
