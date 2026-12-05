@@ -1,6 +1,6 @@
 cask "kumi-app" do
-  version "2026.12.0,8"
-  sha256 "2acd4a84be47e30019aefd0d8897009e5504f454f5aa2b8a08acfab148bbab36"
+  version "2026.12.1,10"
+  sha256 "aedd6814d145eb2836903773918a4a2c8ec3a96ab94feca3c82f2a0c83ed5d3c"
 
   url "https://github.com/kumi-agency/homebrew-tap/releases/download/v#{version.csv.first}/kumi-mac-#{version.csv.first}-#{version.csv.second}.dmg"
   name "Kumi"
