@@ -1,6 +1,6 @@
 cask "kumi-app" do
-  version "2026.12.3,15"
-  sha256 "e203cc7f7d25bfef799e8db3e610fc16296f907bbe26a1775470add8569f8452"
+  version "2026.12.4,16"
+  sha256 "ae17459916c89ca53dbab2b8be8385e0f05c9e027b08c414a57e537fb79de73b"
 
   url "https://dl.kumi.agency/mac/kumi-mac-#{version.csv.first}-#{version.csv.second}.dmg"
   name "Kumi"
@@ -189,7 +189,7 @@ cask "kumi-app" do
         - Remove $home/Library/HTTPStorages/agency.kumi.mac
         - Remove $home/Library/Saved Application State/agency.kumi.mac.savedState
         - Remove $home/Library/Preferences/agency.kumi.mac.plist
-        - Move $home/.kumi to Trash (via $home/kumi-workspace-<timestamp>)
+        - Move $home/.kumi (database, config, logs, workspaces) to Trash (via $home/kumi-workspace-<timestamp>)
       EOF
         if [ "$remove_app" -eq 1 ]; then
           echo "  - Move Kumi.app to Trash (from ${KUMI_UNINSTALL_APPS:-/Applications/Kumi.app, $home/Applications/Kumi.app})"
