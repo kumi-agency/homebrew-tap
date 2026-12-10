@@ -3,8 +3,8 @@ class Kumi < Formula
   homepage "https://kumi.agency"
   on_macos do
     on_arm do
-      url "https://github.com/kumi-agency/homebrew-tap/releases/download/v2026.12.5/kumi-2026.12.5-macos-arm64.tar.gz"
-      sha256 "eb8d9968a35c40c843eccc503b04a7282747ac0674bb210333a5981f74ae1b8b"
+      url "https://github.com/kumi-agency/homebrew-tap/releases/download/v2026.12.6/kumi-2026.12.6-macos-arm64.tar.gz"
+      sha256 "2c9975340e804ae8d29f237839207d1eb85631132d595ea821bcc808d5f4d11a"
     end
     on_intel do
       odie "Only Apple silicon Macs are supported"
@@ -13,12 +13,12 @@ class Kumi < Formula
 
   on_linux do
     on_intel do
-      url "https://github.com/kumi-agency/homebrew-tap/releases/download/v2026.12.5/kumi-2026.12.5-linux-x86_64.tar.gz"
-      sha256 "e73420c7dbe0cdf1d30f16714e65ab5463f8c52e204f1a4398c0bda0c148b92b"
+      url "https://github.com/kumi-agency/homebrew-tap/releases/download/v2026.12.6/kumi-2026.12.6-linux-x86_64.tar.gz"
+      sha256 "ac85e03438b32d62f4f33585fdb584e413c5db3915b25b098f3743af301ec882"
     end
     on_arm do
-      url "https://github.com/kumi-agency/homebrew-tap/releases/download/v2026.12.5/kumi-2026.12.5-linux-aarch64.tar.gz"
-      sha256 "d85bcaf7a9092fe6d41e58a9f558ea6bbe37e54adce33cd3f52453a7f66e205c"
+      url "https://github.com/kumi-agency/homebrew-tap/releases/download/v2026.12.6/kumi-2026.12.6-linux-aarch64.tar.gz"
+      sha256 "8e95afd53a6ec59c6bd479140804af42495574638a90001fd72b203e165d5668"
     end
   end
 
