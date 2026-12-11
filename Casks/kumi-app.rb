@@ -1,6 +1,6 @@
 cask "kumi-app" do
-  version "2026.12.6,18"
-  sha256 "a743dfb7343e02d696705b48b02063b795fed8f849edaed53a7c3f926fa34a35"
+  version "2026.12.7,21"
+  sha256 "9a0a9f83a16635bdd86d7d3b75456d68dfe5881b0f0bfa9c51f90d6d880add97"
 
   url "https://dl.kumi.agency/mac/kumi-mac-#{version.csv.first}-#{version.csv.second}.dmg"
   name "Kumi"
@@ -256,6 +256,38 @@ cask "kumi-app" do
           fi
         fi
       done
+
+      # The keeper (and the agents it holds) outlives the host: stop it after the host, only if the
+      # lock file's pid really is `kumi keeper serve`.
+      keeper_lock="$home/.kumi/run/keeper.lock"
+      if [ -f "$keeper_lock" ]; then
+        keeper_pid="$(head -n 1 "$keeper_lock" 2>/dev/null | tr -d '[:space:]')"
+        case "$keeper_pid" in
+          ''|*[!0-9]*) keeper_pid="" ;;
+        esac
+        if [ -n "$keeper_pid" ] && [ "$keeper_pid" -gt 1 ]; then
+          keeper_cmd="$(ps -p "$keeper_pid" -o command= 2>/dev/null)" || keeper_cmd=""
+          case "$keeper_cmd" in
+            *kumi*"keeper serve"*)
+              kill -TERM "$keeper_pid" 2>/dev/null || true
+              ticks=0
+              while kill -0 "$keeper_pid" 2>/dev/null && [ "$ticks" -lt 25 ]; do
+                sleep 0.2
+                ticks=$((ticks + 1))
+              done
+              if kill -0 "$keeper_pid" 2>/dev/null; then
+                kill -KILL "$keeper_pid" 2>/dev/null || true
+                echo "Killed keeper (pid $keeper_pid)"
+              else
+                echo "Stopped keeper (pid $keeper_pid)"
+              fi
+              ;;
+            *)
+              echo "Skipped keeper.lock: pid $keeper_pid is not kumi keeper serve"
+              ;;
+          esac
+        fi
+      fi
 
       remove_path "$home/Library/LaunchAgents/agency.kumi.plist"
 

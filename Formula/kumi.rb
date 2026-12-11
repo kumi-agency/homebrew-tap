@@ -3,8 +3,8 @@ class Kumi < Formula
   homepage "https://kumi.agency"
   on_macos do
     on_arm do
-      url "https://github.com/kumi-agency/homebrew-tap/releases/download/v2026.12.6/kumi-2026.12.6-macos-arm64.tar.gz"
-      sha256 "2c9975340e804ae8d29f237839207d1eb85631132d595ea821bcc808d5f4d11a"
+      url "https://github.com/kumi-agency/homebrew-tap/releases/download/v2026.12.7/kumi-2026.12.7-macos-arm64.tar.gz"
+      sha256 "26bb537db24c658126241cb77a8dd8301032084bcd5283d21c26631ba6c050ff"
     end
     on_intel do
       odie "Only Apple silicon Macs are supported"
@@ -13,12 +13,12 @@ class Kumi < Formula
 
   on_linux do
     on_intel do
-      url "https://github.com/kumi-agency/homebrew-tap/releases/download/v2026.12.6/kumi-2026.12.6-linux-x86_64.tar.gz"
-      sha256 "ac85e03438b32d62f4f33585fdb584e413c5db3915b25b098f3743af301ec882"
+      url "https://github.com/kumi-agency/homebrew-tap/releases/download/v2026.12.7/kumi-2026.12.7-linux-x86_64.tar.gz"
+      sha256 "bbefcbdb540b607ed0b5831341fe6fb65517a85a8909bf26f7d9a220c08f7bd1"
     end
     on_arm do
-      url "https://github.com/kumi-agency/homebrew-tap/releases/download/v2026.12.6/kumi-2026.12.6-linux-aarch64.tar.gz"
-      sha256 "8e95afd53a6ec59c6bd479140804af42495574638a90001fd72b203e165d5668"
+      url "https://github.com/kumi-agency/homebrew-tap/releases/download/v2026.12.7/kumi-2026.12.7-linux-aarch64.tar.gz"
+      sha256 "5bdcc2f083dea389ec0d369c7bc8a0440e4a39066794d1a019ff0a1fbad07665"
     end
   end
 
@@ -259,6 +259,38 @@ class Kumi < Formula
             fi
           fi
         done
+
+        # The keeper (and the agents it holds) outlives the host: stop it after the host, only if the
+        # lock file's pid really is `kumi keeper serve`.
+        keeper_lock="$home/.kumi/run/keeper.lock"
+        if [ -f "$keeper_lock" ]; then
+          keeper_pid="$(head -n 1 "$keeper_lock" 2>/dev/null | tr -d '[:space:]')"
+          case "$keeper_pid" in
+            ''|*[!0-9]*) keeper_pid="" ;;
+          esac
+          if [ -n "$keeper_pid" ] && [ "$keeper_pid" -gt 1 ]; then
+            keeper_cmd="$(ps -p "$keeper_pid" -o command= 2>/dev/null)" || keeper_cmd=""
+            case "$keeper_cmd" in
+              *kumi*"keeper serve"*)
+                kill -TERM "$keeper_pid" 2>/dev/null || true
+                ticks=0
+                while kill -0 "$keeper_pid" 2>/dev/null && [ "$ticks" -lt 25 ]; do
+                  sleep 0.2
+                  ticks=$((ticks + 1))
+                done
+                if kill -0 "$keeper_pid" 2>/dev/null; then
+                  kill -KILL "$keeper_pid" 2>/dev/null || true
+                  echo "Killed keeper (pid $keeper_pid)"
+                else
+                  echo "Stopped keeper (pid $keeper_pid)"
+                fi
+                ;;
+              *)
+                echo "Skipped keeper.lock: pid $keeper_pid is not kumi keeper serve"
+                ;;
+            esac
+          fi
+        fi
 
         remove_path "$home/Library/LaunchAgents/agency.kumi.plist"
 
