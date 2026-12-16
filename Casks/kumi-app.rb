@@ -1,6 +1,6 @@
 cask "kumi-app" do
-  version "2026.12.8,23"
-  sha256 "7b516496527f458fc5a556b6c91233bd83dc379a963fc0c4d6b039c0baaf4dd0"
+  version "2026.12.9,25"
+  sha256 "f9d2f7ef5cb596815a8f746e1d891db974fca0274216f61227f280d102b4d445"
 
   url "https://dl.kumi.agency/mac/kumi-mac-#{version.csv.first}-#{version.csv.second}.dmg"
   name "Kumi"
